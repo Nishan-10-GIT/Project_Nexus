@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --background: #080808;
+  --surface: #111111;
+  --surface-elevated: #18181b;
+  --primary: #c1121f;
+  --primary-hover: #e63946;
+  --foreground: #fafafa;
+  --secondary: #a1a1aa;
+  --muted: #71717a;
+  --border: rgba(255, 255, 255, 0.08);
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --surface-soft: rgba(17, 17, 17, 0.82);
+  --surface-elevated-soft: rgba(24, 24, 27, 0.88);
+  --grid-line: rgba(255, 255, 255, 0.05);
+  --noise-opacity: 0.05;
+  --shadow-elevated: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+html {
+  background: var(--background);
+  color: var(--foreground);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(193, 18, 31, 0.28);
+  color: var(--foreground);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading), sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-code), monospace;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(225, 54, 70, 0.7);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .surface-panel {
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--surface-soft), rgba(17, 17, 17, 0.65));
+    box-shadow: var(--shadow-elevated);
+    backdrop-filter: blur(24px);
+  }
+
+  .surface-panel-elevated {
+    background: linear-gradient(180deg, var(--surface-elevated-soft), rgba(17, 17, 17, 0.72));
+  }
+
+  .section-shell {
+    width: 100%;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  .content-shell {
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    max-width: 80rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .text-crimson-gradient {
+    background: linear-gradient(90deg, #fafafa 0%, #f7d1d4 36%, var(--primary-hover) 68%, var(--primary) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .engine-grid {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .engine-noise {
+    opacity: var(--noise-opacity);
+    mix-blend-mode: soft-light;
+  }
+
+  .focus-ring {
+    outline: 2px solid rgba(225, 54, 70, 0.7);
+    outline-offset: 2px;
+  }
+}
