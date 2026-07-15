@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 interface FloatingParticlesProps {
   shouldReduceMotion: boolean | null;
@@ -16,14 +16,10 @@ const particles = [
 ];
 
 export function FloatingParticles({ shouldReduceMotion }: FloatingParticlesProps) {
-  if (shouldReduceMotion) {
-    return null;
-  }
-
   return (
     <div className="absolute inset-0">
       {particles.map((particle) => (
-        <motion.span
+        <m.span
           key={`${particle.top}-${particle.left}`}
           className="absolute rounded-full bg-[rgba(225,54,70,0.45)] shadow-crimson-soft"
           style={{
@@ -32,8 +28,16 @@ export function FloatingParticles({ shouldReduceMotion }: FloatingParticlesProps
             width: `${particle.size}px`,
             height: `${particle.size}px`,
           }}
-          animate={{ opacity: [0.1, 0.55, 0.1], y: [0, -14, 0], x: [0, 6, 0] }}
-          transition={{ duration: particle.duration, delay: particle.delay, repeat: Infinity, ease: "easeInOut" }}
+          animate={
+            shouldReduceMotion
+              ? { opacity: 0.28 }
+              : { opacity: [0.1, 0.55, 0.1], y: [0, -14, 0], x: [0, 6, 0] }
+          }
+          transition={
+            shouldReduceMotion
+              ? { duration: 0.01, delay: particle.delay }
+              : { duration: particle.duration, delay: particle.delay, repeat: Infinity, ease: "easeInOut" }
+          }
         />
       ))}
     </div>

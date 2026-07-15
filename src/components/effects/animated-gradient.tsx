@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 interface AnimatedGradientProps {
   shouldReduceMotion: boolean | null;
@@ -8,7 +8,7 @@ interface AnimatedGradientProps {
 
 export function AnimatedGradient({ shouldReduceMotion }: AnimatedGradientProps) {
   return (
-    <motion.div
+    <m.div
       className="absolute inset-0 opacity-80"
       style={{
         backgroundImage: [

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { AnimatedGradient } from "@/components/effects/animated-gradient";
 import { CrimsonGlow } from "@/components/effects/crimson-glow";
 import { EngineeringGrid } from "@/components/effects/engineering-grid";
@@ -17,7 +17,7 @@ export function BackgroundEngine() {
       <EngineeringGrid />
       <FloatingParticles shouldReduceMotion={shouldReduceMotion} />
       <NoiseTexture />
-      <motion.div
+      <m.div
         className="absolute inset-0"
         animate={shouldReduceMotion ? undefined : { opacity: [0.7, 0.82, 0.7] }}
         transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}

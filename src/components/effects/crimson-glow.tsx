@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 interface CrimsonGlowProps {
   shouldReduceMotion: boolean | null;
@@ -8,7 +8,7 @@ interface CrimsonGlowProps {
 
 export function CrimsonGlow({ shouldReduceMotion }: CrimsonGlowProps) {
   return (
-    <motion.div
+    <m.div
       className="absolute left-1/2 top-[-10rem] h-[34rem] w-[34rem] -translate-x-1/2 rounded-full blur-3xl"
       style={{
         background:
