@@ -5,9 +5,11 @@ export interface NavigationLink {
 
 export const navigationLinks: NavigationLink[] = [
   { label: "Home", href: "#home" },
-  { label: "Engineer", href: "#engineer" },
-  { label: "Missions", href: "#missions" },
-  { label: "Resume", href: "#resume" },
-  { label: "Lab", href: "#lab" },
+  { label: "Mission", href: "#mission-profile" },
+  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
+  { label: "Skills", href: "#skills" },
+  { label: "Research", href: "#research" },
+  { label: "Achievements", href: "#achievements" },
   { label: "Contact", href: "#contact" },
 ];

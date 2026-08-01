@@ -2,7 +2,16 @@
 
 import { useEffect, useState } from "react";
 
-const sectionIds = ["home", "engineer", "missions", "resume", "lab", "contact"] as const;
+const sectionIds = [
+  "home",
+  "mission-profile",
+  "projects",
+  "experience",
+  "skills",
+  "research",
+  "achievements",
+  "contact",
+] as const;
 
 export function useActiveSection() {
   const [activeSection, setActiveSection] = useState<string>("home");

@@ -1,7 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { m, type TargetAndTransition, type Transition, type Variants, type ViewportOptions } from "framer-motion";
+import type { ComponentProps } from "react";
+import { m, type TargetAndTransition, type Transition, type Variants } from "framer-motion";
 import { useHydratedMotion } from "@/hooks/use-hydrated-motion";
 
 type MotionTag = "div" | "section" | "header" | "article" | "p" | "span" | "h1" | "h2" | "h3";
@@ -36,7 +37,7 @@ interface AnimatedRevealProps {
   hoverLift?: boolean;
   hoverLiftAmount?: number;
   trigger?: "mount" | "inView";
-  viewport?: ViewportOptions;
+  viewport?: ComponentProps<typeof m.div>["viewport"];
   once?: boolean;
   amount?: number;
 }

@@ -11,13 +11,13 @@ const secondaryButtonClassName =
 export function HeroActions() {
   return (
     <AnimatedReveal as="div" className="mt-2 flex flex-col items-center gap-3 sm:mt-3 sm:flex-row sm:gap-4">
-      <a href="#missions" className={primaryButtonClassName}>
-        Explore Missions
+      <a href="#projects" className={primaryButtonClassName}>
+        Explore Projects
         <ArrowDownRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
       </a>
 
-      <a href="#resume" className={cn(secondaryButtonClassName)}>
-        Download Resume
+      <a href="#contact" className={cn(secondaryButtonClassName)}>
+        Contact
       </a>
     </AnimatedReveal>
   );
